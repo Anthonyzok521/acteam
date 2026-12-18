@@ -1,5 +1,5 @@
 import { motion, useScroll, useTransform } from "framer-motion";
-import { Code2, Smartphone, Gamepad2, Github, ArrowRight, Zap, Users, Rocket, Terminal, GitBranch, Box, ChevronRight } from "lucide-react";
+import { Code2, Smartphone, Gamepad2, Github, ArrowRight, Zap, Users, Rocket, Terminal, GitBranch, Box, ChevronRight, Store } from "lucide-react";
 import logoLight from "@/assets/logo-light.svg";
 import { useRef } from "react";
 
@@ -239,12 +239,20 @@ const projects = [
     link: "https://acgames-developer.itch.io/slide-figure"
   },
   {
-    title: "CDollar",
+    title: "Nums Memory",
     category: "App Móvil",
-    description: "Aplicación de conversión de moneda (Bs - USD) con integración de API en tiempo real.",
+    description: "Juego para entrenar la memoria con números, con niveles desbloqueables, temas y varios idiomas. Disponible en Google Play.",
     icon: Smartphone,
-    tech: ["Kotlin", "Android", "API"],
-    link: "https://github.com/Advanced-Community/cdollar"
+    tech: ["Android", "Google Play", "Puzzle"],
+    link: "https://play.google.com/store/apps/details?id=com.acteam.numsmemory"
+  },
+  {
+    title: "PuntoV",
+    category: "Colaboración",
+    description: "Colaboramos con PuntoV, empresa venezolana que diseña y fabrica máquinas expendedoras automatizadas con hardware y software propio.",
+    icon: Store,
+    tech: ["Android", "Cloud", "Pagos"],
+    link: "https://zonapuntov.com"
   },
 ];
 
@@ -270,7 +278,7 @@ const ProjectsSection = () => (
         </p>
       </motion.div>
 
-      <div className="grid md:grid-cols-3 gap-5">
+      <div className="grid md:grid-cols-2 xl:grid-cols-4 gap-5">
         {projects.map((project, i) => (
           <motion.div
             key={project.title}
@@ -280,7 +288,7 @@ const ProjectsSection = () => (
             transition={{ duration: 0.4, delay: i * 0.1 }}
             className="group rounded-lg border border-border bg-card/50 overflow-hidden hover:border-muted-foreground/30 transition-all duration-300 hover:bg-card"
           >
-            <a href={project.link} target="_blank" >
+            <a href={project.link} target="_blank" rel="noopener noreferrer">
             <div className="h-40 bg-gradient-to-br from-secondary via-card to-secondary/50 flex items-center justify-center relative overflow-hidden">
               <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 bg-gradient-to-br from-primary/5 to-accent/5" />
               <project.icon className="w-10 h-10 text-muted-foreground/30 group-hover:text-muted-foreground/50 transition-colors" />
